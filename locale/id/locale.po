@@ -47,3 +47,7 @@ msgstr "Jumlah artikel"
 #, fuzzy
 msgid "plugins.blocks.mostRead.settings.mostReadCountInvalid"
 msgstr "Masukkan bilangan bulat yang lebih besar atau sama dengan 1."
+
+#, fuzzy
+msgid "plugins.blocks.mostRead.task.name"
+msgstr "Most Read: lists of the day"

@@ -1,10 +1,10 @@
 # Most Read — OJS block plugin
 
 [![OJS](https://img.shields.io/badge/OJS-3.4%20%7C%203.5-brightgreen)](https://pkp.sfu.ca/ojs/)
-[![Version](https://img.shields.io/badge/version-3.5.0.8-blue)](version.xml)
+[![Version](https://img.shields.io/badge/version-3.5.0.9-blue)](version.xml)
 [![License](https://img.shields.io/badge/license-GPL--3.0-lightgrey)](LICENSE)
 
-**⬇️ Install package:** [OJS / OMP 3.5](https://github.com/OJSBR/mostRead/releases/download/3.5.0.8/mostRead-3.5.0.8.tar.gz) · [OJS 3.4](https://github.com/OJSBR/mostRead/releases/download/3.4.0.4/mostRead-3.4.0.4.tar.gz) — or browse all [Releases](../../releases).
+**⬇️ Install package:** [OJS / OMP 3.5](https://github.com/OJSBR/mostRead/releases/download/3.5.0.9/mostRead-3.5.0.9.tar.gz) · [OJS 3.4](https://github.com/OJSBR/mostRead/releases/download/3.4.0.4/mostRead-3.4.0.4.tar.gz) — or browse all [Releases](../../releases).
 
 A block plugin for **Open Journal Systems (OJS)** that adds a **"most read articles"**
 section to the frontend sidebar. By default the block shows the 5 most-viewed articles of
@@ -19,7 +19,7 @@ full-text view count. The journal manager can set a custom heading and a custom 
 
 | Application | Branch | Plugin release |
 |-------------|--------|----------------|
-| OJS 3.5.x and OMP 3.5.x | [`stable-3_5_0`](../../tree/stable-3_5_0) *(default)* | 3.5.0.8 |
+| OJS 3.5.x and OMP 3.5.x | [`stable-3_5_0`](../../tree/stable-3_5_0) *(default)* | 3.5.0.9 |
 | OJS 3.4.x | [`stable-3_4_0`](../../tree/stable-3_4_0) | 3.4.0.4 |
 
 Both branches ship the same code; the locale folders follow each PKP line (38 languages).
@@ -53,6 +53,12 @@ In the plugin settings the journal manager sets:
 - The list is cached per journal and language as it is rendered — best id, count and title —
   for one day, so a page view costs one cache read instead of one query per article. Saving
   the settings clears the cache of every language of the journal.
+- Since 3.5.0.9 an expired list is made again by **one process only** (a lock per journal and
+  language); the other page views keep showing the list they have, so a busy journal no longer
+  runs the same heavy statistics query dozens of times when the list expires. A scheduled task
+  (daily, 04:30) makes the lists before they expire, so normally no reader waits for one; the
+  scheduler of PKP 3.5 registers the tasks of the plugins enabled **at the site level**, so enable
+  the block there too (it shows nothing outside a journal).
 - A non-numeric or out-of-range stored value falls back to the default instead of turning the
   window into "all time" or the list into thousands of rows.
 - Titles always wrap inside the block. Titles pasted from a word processor often join their
@@ -121,7 +127,7 @@ acessos. O gestor pode definir um título personalizado e a janela de dias.
 
 | Aplicação | Branch | Release do plugin |
 |-----------|--------|-------------------|
-| OJS 3.5.x e OMP 3.5.x | [`stable-3_5_0`](../../tree/stable-3_5_0) *(padrão)* | 3.5.0.8 |
+| OJS 3.5.x e OMP 3.5.x | [`stable-3_5_0`](../../tree/stable-3_5_0) *(padrão)* | 3.5.0.9 |
 | OJS 3.4.x | [`stable-3_4_0`](../../tree/stable-3_4_0) | 3.4.0.4 |
 
 As duas branches têm o mesmo código; as pastas de idioma seguem cada linha do PKP (38 idiomas).
@@ -140,6 +146,12 @@ plugin e habilite o bloco **Artigos mais lidos** nas configurações da barra la
 **Dias** (1 a 3650, padrão 7), **número de artigos** (1 a 50, padrão 5) e **título do bloco**
 por idioma, em texto puro. A lista é guardada em cache por revista e idioma já pronta para exibir
 (um dia), e salvar as configurações limpa o cache.
+
+Desde a 3.5.0.9 a lista vencida é refeita por **um processo só** (trava por revista e idioma); os
+demais acessos continuam mostrando a lista que já têm, então uma revista movimentada não roda mais a
+mesma consulta pesada de estatística dezenas de vezes quando a lista vence. Uma tarefa agendada
+(diária, 04:30) refaz as listas antes de vencerem; o agendador do PKP 3.5 só registra tarefas de
+plugins ligados **no site**, então ligue o bloco também no site (fora de uma revista ele não mostra nada).
 
 Desde a 3.5.0.8 os títulos sempre quebram linha dentro do bloco. Título colado de editor de texto
 costuma ligar as palavras com espaço não separável (`&nbsp;`), o que transformava um título longo em

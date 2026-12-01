@@ -47,3 +47,7 @@ msgstr "تعداد مقاله‌ها"
 #, fuzzy
 msgid "plugins.blocks.mostRead.settings.mostReadCountInvalid"
 msgstr "لطفاً یک عدد صحیح بزرگ‌تر یا مساوی ۱ وارد کنید."
+
+#, fuzzy
+msgid "plugins.blocks.mostRead.task.name"
+msgstr "Most Read: lists of the day"

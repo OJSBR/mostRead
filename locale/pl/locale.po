@@ -37,3 +37,6 @@ msgstr "Liczba artykułów"
 
 msgid "plugins.blocks.mostRead.settings.mostReadCountInvalid"
 msgstr "Podaj liczbę całkowitą większą lub równą 1."
+
+msgid "plugins.blocks.mostRead.task.name"
+msgstr "Najczęściej czytane: listy dnia"

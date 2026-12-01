@@ -37,3 +37,6 @@ msgstr "Aantal artikelen"
 
 msgid "plugins.blocks.mostRead.settings.mostReadCountInvalid"
 msgstr "Voer een geheel getal groter dan of gelijk aan 1 in."
+
+msgid "plugins.blocks.mostRead.task.name"
+msgstr "Meest gelezen: lijsten van de dag"

@@ -37,3 +37,6 @@ msgstr "Nombre d'articles"
 
 msgid "plugins.blocks.mostRead.settings.mostReadCountInvalid"
 msgstr "Introduïu un nombre enter més gran o igual que 1."
+
+msgid "plugins.blocks.mostRead.task.name"
+msgstr "Més llegits: llistes del dia"

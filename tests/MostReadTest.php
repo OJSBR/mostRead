@@ -8,13 +8,15 @@
  *
  * @class MostReadTest
  *
- * @brief Settings limits, stored titles and the cost of rendering the block.
+ * @brief Settings limits, stored titles, the cost of rendering the block and the lists made again
+ *        by one process only.
  */
 
 namespace APP\plugins\blocks\mostRead\tests;
 
 use APP\plugins\blocks\mostRead\MostReadBlockPlugin;
 use APP\plugins\blocks\mostRead\MostReadSettingsForm;
+use Illuminate\Support\Facades\Cache;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PKP\tests\PKPTestCase;
 
@@ -65,6 +67,54 @@ class MostReadTest extends PKPTestCase
         $plugin = new MostReadBlockPlugin();
         $this->assertSame('plugins.blocks.mostRead.1.pt_BR', $plugin->getCacheKey(1, 'pt_BR'));
         $this->assertTrue($plugin->getCacheKey(1, 'en') !== $plugin->getCacheKey(1, 'pt_BR'));
+    }
+
+    public function testAStoredListIsReadWithTheTimeItWasMade(): void
+    {
+        $this->assertSame([null, 0], MostReadBlockPlugin::readEntry(null));
+        $this->assertSame([[['bestId' => 1]], 0], MostReadBlockPlugin::readEntry([['bestId' => 1]]), 'A list of an earlier version is old.');
+        $this->assertSame([[], 123], MostReadBlockPlugin::readEntry(['madeAt' => 123, 'items' => []]));
+    }
+
+    public function testOnlyOneProcessMakesAnExpiredListAgainAndTheOthersShowTheOldOne(): void
+    {
+        $plugin = new class () extends MostReadBlockPlugin {
+            public int $queries = 0;
+
+            public function loadMostRead(int $contextId, string $locale): array
+            {
+                $this->queries++;
+                return [['bestId' => 'new', 'metric' => 2, 'title' => 'New']];
+            }
+        };
+        $key = $plugin->getCacheKey(999999, 'en');
+        $old = [['bestId' => 'old', 'metric' => 1, 'title' => 'Old']];
+        try {
+            // Current: nothing is made.
+            Cache::put($key, ['madeAt' => time(), 'items' => $old], 60);
+            $this->assertSame($old, $plugin->cachedList(999999, 'en'));
+            $this->assertSame(0, $plugin->queries);
+
+            // Expired while another process holds the lock: the old list, no query.
+            Cache::put($key, ['madeAt' => time() - MostReadBlockPlugin::CACHE_TTL - 1, 'items' => $old], 60);
+            $lock = Cache::lock($key . '.lock', 60);
+            $this->assertTrue($lock->get());
+            $this->assertSame($old, $plugin->cachedList(999999, 'en'));
+            $this->assertSame(0, $plugin->queries);
+            $lock->release();
+
+            // Expired and free: one query, the new list stored with its time.
+            $this->assertSame('new', $plugin->cachedList(999999, 'en')[0]['bestId']);
+            $this->assertSame(1, $plugin->queries);
+            [$items, $madeAt] = MostReadBlockPlugin::readEntry(Cache::get($key));
+            $this->assertSame('new', $items[0]['bestId']);
+            $this->assertGreaterThan(time() - 5, $madeAt);
+            $this->assertSame('new', $plugin->cachedList(999999, 'en')[0]['bestId']);
+            $this->assertSame(1, $plugin->queries, 'The new list is current.');
+        } finally {
+            Cache::forget($key);
+            Cache::lock($key . '.lock')->forceRelease();
+        }
     }
 
     public function testRenderingTheBlockDoesNotQueryEachArticle(): void

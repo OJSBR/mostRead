@@ -37,3 +37,6 @@ msgstr "Numero di articoli"
 
 msgid "plugins.blocks.mostRead.settings.mostReadCountInvalid"
 msgstr "Inserisci un numero intero maggiore o uguale a 1."
+
+msgid "plugins.blocks.mostRead.task.name"
+msgstr "Più letti: elenchi del giorno"

@@ -47,3 +47,7 @@ msgstr "Հոդվածների քանակ"
 #, fuzzy
 msgid "plugins.blocks.mostRead.settings.mostReadCountInvalid"
 msgstr "Խնդրում ենք մուտքագրել 1-ից մեծ կամ հավասար ամբողջ թիվ։"
+
+#, fuzzy
+msgid "plugins.blocks.mostRead.task.name"
+msgstr "Most Read: lists of the day"

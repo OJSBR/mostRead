@@ -47,3 +47,7 @@ msgstr "Кількість статей"
 #, fuzzy
 msgid "plugins.blocks.mostRead.settings.mostReadCountInvalid"
 msgstr "Введіть ціле число, не менше за 1."
+
+#, fuzzy
+msgid "plugins.blocks.mostRead.task.name"
+msgstr "Most Read: lists of the day"

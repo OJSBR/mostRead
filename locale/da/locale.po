@@ -47,3 +47,7 @@ msgstr "Antal artikler"
 #, fuzzy
 msgid "plugins.blocks.mostRead.settings.mostReadCountInvalid"
 msgstr "Angiv et helt tal større end eller lig med 1."
+
+#, fuzzy
+msgid "plugins.blocks.mostRead.task.name"
+msgstr "Most Read: lists of the day"

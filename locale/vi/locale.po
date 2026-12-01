@@ -47,3 +47,7 @@ msgstr "Số bài báo"
 #, fuzzy
 msgid "plugins.blocks.mostRead.settings.mostReadCountInvalid"
 msgstr "Vui lòng nhập một số nguyên lớn hơn hoặc bằng 1."
+
+#, fuzzy
+msgid "plugins.blocks.mostRead.task.name"
+msgstr "Most Read: lists of the day"

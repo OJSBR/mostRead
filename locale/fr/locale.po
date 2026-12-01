@@ -37,3 +37,6 @@ msgstr "Nombre d'articles"
 
 msgid "plugins.blocks.mostRead.settings.mostReadCountInvalid"
 msgstr "Veuillez saisir un nombre entier supérieur ou égal à 1."
+
+msgid "plugins.blocks.mostRead.task.name"
+msgstr "Les plus lus : listes du jour"

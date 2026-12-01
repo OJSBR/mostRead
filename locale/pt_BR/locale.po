@@ -37,3 +37,6 @@ msgstr "Quantidade de artigos"
 
 msgid "plugins.blocks.mostRead.settings.mostReadCountInvalid"
 msgstr "Informe um número inteiro maior ou igual a 1."
+
+msgid "plugins.blocks.mostRead.task.name"
+msgstr "Mais lidos: listas do dia"

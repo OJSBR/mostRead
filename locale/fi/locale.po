@@ -37,3 +37,6 @@ msgstr "Artikkeleiden määrä"
 
 msgid "plugins.blocks.mostRead.settings.mostReadCountInvalid"
 msgstr "Anna kokonaisluku, joka on vähintään 1."
+
+msgid "plugins.blocks.mostRead.task.name"
+msgstr "Luetuimmat: päivän listat"

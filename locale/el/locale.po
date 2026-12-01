@@ -47,3 +47,7 @@ msgstr "Αριθμός άρθρων"
 #, fuzzy
 msgid "plugins.blocks.mostRead.settings.mostReadCountInvalid"
 msgstr "Εισαγάγετε ακέραιο αριθμό μεγαλύτερο ή ίσο του 1."
+
+#, fuzzy
+msgid "plugins.blocks.mostRead.task.name"
+msgstr "Most Read: lists of the day"
